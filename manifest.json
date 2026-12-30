@@ -1,0 +1,23 @@
+{
+"name": "Workout Tracker",
+"short_name": "Workout",
+"description": "Личный дневник тренировок",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#100b0e",
+"theme_color": "#190e13",
+"icons": [
+{
+"src": "icon-192.png",
+"sizes": "192x192",
+"type": "image/png"
+},
+{
+"src": "icon-512.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+]
+}
