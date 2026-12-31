@@ -1,415 +1,304 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!DOCTYPE html><html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#190e13">
+<meta name="theme-color" content="#10172b">
 <title>Workout Tracker</title>
-
-<link rel="manifest" href="manifest.json">
-
-<style>
+<link rel="manifest" href="manifest.json"><style>
 :root {
-  --bg: #100b0e;
-  --card: #21151b;
-  --wine: #762d48;
-  --accent: #c45b7e;
-  --text: #f5eaf0;
-  --muted: #a8959e;
-  --border: #38232d;
+  --bg:#10172b;
+  --card:#1b2742;
+  --blue:#536dfe;
+  --light:#8295ff;
+  --white:#fff;
+  --muted:#aab7d4;
+  --border:#304064;
+  --green:#48d6a0;
 }
-
-* { box-sizing: border-box; }
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  padding: 20px 14px 40px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+ margin:0;padding:20px 14px 40px;
+ background:var(--bg);color:var(--white);
+ font-family:Arial,sans-serif;
 }
-
-header {
-  text-align: center;
-  margin-bottom: 24px;
+header{text-align:center;margin:10px 0 24px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:1px}
+.subtitle{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;margin-bottom:15px}
+.tabs button,.nav button {
+ flex:1;padding:12px 5px;border:1px solid var(--border);
+ border-radius:11px;background:var(--card);color:var(--muted);
+ font-weight:bold;
 }
-
-h1 {
-  margin-bottom: 5px;
-  font-size: 27px;
-  letter-spacing: 1px;
+button{cursor:pointer}
+.tabs button.active,.nav button.active {
+ background:var(--blue);color:white;border-color:var(--light)
 }
-
-.subtitle { color: var(--muted); font-size: 13px; }
-
-.tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
+.panel,.exercise {
+ background:var(--card);border:1px solid var(--border);
+ border-radius:15px;padding:15px;margin-bottom:13px
 }
-
-.tabs button {
-  flex: 1;
-  padding: 13px 5px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
-  color: var(--muted);
-  font-weight: bold;
-}
-
-.tabs button.active {
-  background: var(--wine);
-  color: white;
-  border-color: var(--accent);
-}
-
-.progress-box, .exercise, .timer-box {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 15px;
-  margin-bottom: 13px;
-}
-
 .progress-line {
-  height: 7px;
-  background: #38232d;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-top: 10px;
+ height:8px;background:#344362;border-radius:20px;
+ overflow:hidden;margin-top:10px
 }
-
 .progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
-  transition: .2s;
+ height:100%;width:0;background:var(--green);
+ transition:.2s
 }
-
-.exercise h3 {
-  font-size: 15px;
-  margin: 0 0 7px;
+.exercise h3{font-size:15px;margin:0 0 8px}
+.details{font-size:12px;color:var(--muted);margin-bottom:10px}
+.rest {
+ display:inline-block;padding:6px 9px;border-radius:8px;
+ background:#29395f;color:#c5d0ff;font-size:12px;margin-bottom:12px
 }
-
-.details {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.sets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
+.sets{display:flex;gap:8px;flex-wrap:wrap}
 .set {
-  background: #30202a;
-  border-radius: 9px;
-  padding: 9px;
-  font-size: 12px;
+ padding:9px;background:#263451;border-radius:9px;
+ font-size:12px
 }
-
-.set input[type=checkbox] {
-  accent-color: var(--accent);
-  width: 16px;
-  height: 16px;
-  vertical-align: middle;
+.set input{accent-color:var(--green);width:17px;height:17px;vertical-align:middle}
+.inputs{display:flex;gap:8px;margin-top:12px}
+input,textarea {
+ min-width:0;padding:10px;background:#111b30;
+ border:1px solid var(--border);border-radius:8px;
+ color:white;font:inherit
 }
-
-.inputs {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.inputs input {
-  width: 50%;
-  min-width: 0;
-  padding: 10px;
-  background: #160e12;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: white;
-}
-
-button {
-  cursor: pointer;
-}
-
+.inputs input{width:50%}
 .action {
-  width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--wine);
-  color: white;
-  font-weight: bold;
+ width:100%;padding:12px;margin-top:9px;
+ border:0;border-radius:10px;background:var(--blue);
+ color:white;font-weight:bold
 }
-
-.secondary {
-  background: #30202a;
-  border: 1px solid var(--border);
+.secondary{background:#29395f;border:1px solid var(--border)}
+.timer {
+ font-size:35px;font-weight:bold;text-align:center;margin:12px
 }
-
-.timer-display {
-  text-align: center;
-  font-size: 38px;
-  font-weight: bold;
-  margin: 10px;
-}
-
-.timer-buttons {
-  display: flex;
-  gap: 7px;
-}
-
+.timer-buttons{display:flex;gap:7px}
 .timer-buttons button {
-  flex: 1;
-  padding: 10px 3px;
-  background: #30202a;
-  color: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+ flex:1;padding:10px 2px;background:#29395f;color:white;
+ border:1px solid var(--border);border-radius:8px
 }
-
-.hidden { display: none; }
-
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 25px;
+.nav{display:flex;gap:7px;margin:18px 0}
+.nav button{font-size:12px}
+.hidden{display:none}
+textarea{width:100%;min-height:75px;resize:vertical}
+.stat{font-size:24px;font-weight:bold;color:var(--light)}
+.small{font-size:12px;color:var(--muted)}
+.history-item {
+ padding:12px 0;border-bottom:1px solid var(--border)
 }
-</style>
-</head>
-
-<body>
-
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
+</style></head><body>
 <header>
-  <h1>WORKOUT TRACKER</h1>
-  <div class="subtitle">Твой тренировочный дневник</div>
-</header>
-
+<h1>WORKOUT TRACKER</h1>
+<div class="subtitle">Твой тренировочный дневник</div>
+</header><div class="nav">
+<button class="active" onclick="page('training',this)">Тренировка</button>
+<button onclick="page('history',this)">История</button>
+<button onclick="page('stats',this)">Статистика</button>
+</div><section id="training">
 <div class="tabs">
-  <button class="active" onclick="showDay(0)">ПН</button>
-  <button onclick="showDay(1)">СР</button>
-  <button onclick="showDay(2)">ПТ</button>
-</div>
-
-<div class="progress-box">
-  <div id="progressText">Выполнено: 0 из 0 подходов</div>
-  <div class="progress-line">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-</div>
-
-<div id="workout"></div>
-
-<div class="timer-box">
-  <h3>⏱ Таймер отдыха</h3>
-  <div class="timer-display" id="timer">01:30</div>
-  <div class="timer-buttons">
-    <button onclick="setTimer(60)">60 сек</button>
-    <button onclick="setTimer(90)">90 сек</button>
-    <button onclick="setTimer(120)">120 сек</button>
-    <button onclick="setTimer(180)">180 сек</button>
-  </div>
-  <button class="action" onclick="startTimer()">Старт</button>
-  <button class="action secondary" onclick="stopTimer()">Сброс таймера</button>
-</div>
-
+<button class="active" onclick="showDay(0)">ПН</button>
+<button onclick="showDay(1)">СР</button>
+<button onclick="showDay(2)">ПТ</button>
+</div><div class="panel">
+<div id="progressText">Выполнено: 0 из 0 подходов</div>
+<div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+</div><h2 id="dayTitle">Понедельник</h2>
+<div id="workout"></div><div class="panel">
+<h3>Заметки к тренировке</h3>
+<textarea id="notes" placeholder="Например: самочувствие, техника, комментарии..."></textarea>
+<button class="action" onclick="saveNotes()">Сохранить заметку</button>
+</div><button class="action" onclick="finishWorkout()">Завершить тренировку</button>
 <button class="action secondary" onclick="resetDay()">Сбросить отметки дня</button>
 
-<footer>WORKOUT TRACKER • Тренируйся с хорошей техникой</footer>
-
-<script>
-const workouts = [
+</section><section id="history" class="hidden">
+<h2>История тренировок</h2>
+<div id="historyList" class="panel"></div>
+</section><section id="stats" class="hidden">
+<h2>Статистика</h2>
+<div class="panel">
+<div class="small">Завершено тренировок</div>
+<div class="stat" id="totalWorkouts">0</div>
+</div>
+<div class="panel">
+<div class="small">Выполнено подходов</div>
+<div class="stat" id="totalSets">0</div>
+</div>
+<div class="panel">
+<div class="small">Последняя тренировка</div>
+<div id="lastWorkout">Пока нет данных</div>
+</div>
+</section><div class="panel">
+<h3>⏱ Таймер отдыха</h3>
+<div class="timer" id="timer">01:30</div>
+<div class="timer-buttons">
+<button onclick="setTimer(60)">60 сек</button>
+<button onclick="setTimer(90)">90 сек</button>
+<button onclick="setTimer(120)">120 сек</button>
+<button onclick="setTimer(180)">180 сек</button>
+</div>
+<button class="action" onclick="startTimer()">Старт</button>
+<button class="action secondary" onclick="stopTimer()">Сброс</button>
+</div><footer>WORKOUT TRACKER • INDIGO EDITION</footer><script>
+const workouts=[
 [
-["Жим гантелей лёжа", "2 × 8–12"],
-["Горизонтальная тяга блока", "2 × 8–12"],
-["Махи гантелями в стороны", "3 × 12–15"],
-["Разведение на заднюю дельту", "3 × 12–15"],
-["Сгибание рук со штангой", "3 × 8–12"],
-["Молотки с гантелями", "2 × 10–12"],
-["Разгибание рук на блоке", "3 × 10–12"],
-["Разгибание гантели из-за головы", "2 × 10–12"]
+["Жим гантелей лёжа","2 × 8–12",150],
+["Горизонтальная тяга блока","2 × 8–12",120],
+["Махи гантелями в стороны","3 × 12–15",75],
+["Разведение на заднюю дельту","3 × 12–15",75],
+["Сгибание рук со штангой","3 × 8–12",90],
+["Молотки с гантелями","2 × 10–12",90],
+["Разгибание рук на блоке","3 × 10–12",75],
+["Разгибание гантели из-за головы","2 × 10–12",75]
 ],
 [
-["Жим в Смите под наклоном 15–30°", "3 × 8–10"],
-["Жим гантелей лёжа", "3 × 8–12"],
-["Сведение рук в тренажёре", "3 × 12–15"],
-["Подтягивания или верхний блок", "3 × 8–12"],
-["Горизонтальная тяга блока", "3 × 10–12"],
-["Тяга с упором грудью", "2 × 10–12"],
-["Шраги с гантелями", "3 × 10–15"],
-["Жим ногами", "2 × 10–12"],
-["Сгибание ног", "2 × 10–15"]
+["Жим в Смите под наклоном 15–30°","3 × 8–10",150],
+["Жим гантелей лёжа","3 × 8–12",150],
+["Сведение рук в тренажёре","3 × 12–15",75],
+["Подтягивания или верхний блок","3 × 8–12",120],
+["Горизонтальная тяга блока","3 × 10–12",120],
+["Тяга с упором грудью","2 × 10–12",120],
+["Шраги с гантелями","3 × 10–15",90],
+["Жим ногами","2 × 10–12",120],
+["Сгибание ног","2 × 10–15",75]
 ],
 [
-["Приседания", "3 × 6–10"],
-["Румынская тяга", "3 × 8–12"],
-["Жим ногами", "3 × 10–12"],
-["Сгибание ног", "2 × 10–15"],
-["Разгибание ног", "2 × 10–15"],
-["Подъёмы на носки", "3 × 12–15"],
-["Махи гантелями в стороны", "2 × 12–15"],
-["Разведение на заднюю дельту", "2 × 12–15"],
-["Скручивания или подъём ног", "3 × 10–15"]
+["Приседания","3 × 6–10",180],
+["Румынская тяга","3 × 8–12",150],
+["Жим ногами","3 × 10–12",150],
+["Сгибание ног","2 × 10–15",75],
+["Разгибание ног","2 × 10–15",75],
+["Подъёмы на носки","3 × 12–15",75],
+["Махи гантелями в стороны","2 × 12–15",75],
+["Разведение на заднюю дельту","2 × 12–15",75],
+["Скручивания или подъём ног","3 × 10–15",60]
 ]
 ];
 
-const names = ["Понедельник", "Среда", "Пятница"];
-let currentDay = 0;
-let timerSeconds = 90;
-let interval = null;
+const days=["Понедельник","Среда","Пятница"];
+let currentDay=0,timerSeconds=90,interval=null;
 
-function storageKey() {
-  return "workout_day_" + currentDay;
+function key(){return "wt_new_"+currentDay}
+function getData(){return JSON.parse(localStorage.getItem(key())||"{}")}
+function saveData(d){localStorage.setItem(key(),JSON.stringify(d))}
+
+function showDay(d){
+ currentDay=d;
+ document.querySelectorAll(".tabs button").forEach((b,i)=>b.classList.toggle("active",i===d));
+ render();
 }
 
-function getData() {
-  return JSON.parse(localStorage.getItem(storageKey()) || "{}");
+function render(){
+ document.getElementById("dayTitle").textContent=days[currentDay];
+ const data=getData(),box=document.getElementById("workout");
+ box.innerHTML="";
+ workouts[currentDay].forEach((e,i)=>{
+  const item=data[i]||{done:[],weight:"",reps:""};
+  const count=parseInt(e[1]);
+  const div=document.createElement("div");
+  div.className="exercise";
+  div.innerHTML=`<h3>${i+1}. ${e[0]}</h3>
+  <div class="details">${e[1]} повторений</div>
+  <div class="rest">⏱ Отдых: ${Math.floor(e[2]/60)?Math.floor(e[2]/60)+" мин ":""}${e[2]%60?e[2]%60+" сек":""}</div>
+  <div class="sets">${Array.from({length:count},(_,s)=>`
+  <label class="set"><input type="checkbox" ${item.done.includes(s)?"checked":""} data-ex="${i}" data-set="${s}"> Подход ${s+1}</label>`).join("")}</div>
+  <div class="inputs">
+  <input type="number" placeholder="Вес" value="${item.weight}" data-weight="${i}">
+  <input type="number" placeholder="Повторения" value="${item.reps}" data-reps="${i}">
+  </div>
+  <button class="action secondary" data-rest="${e[2]}">Запустить отдых</button>`;
+  box.appendChild(div);
+ });
+ box.querySelectorAll("[data-ex]").forEach(el=>el.addEventListener("change",()=>{
+  const d=getData(),i=+el.dataset.ex,s=+el.dataset.set;
+  if(!d[i])d[i]={done:[],weight:"",reps:""};
+  if(el.checked)d[i].done.push(s);
+  else d[i].done=d[i].done.filter(x=>x!==s);
+  saveData(d);updateProgress();
+ }));
+ box.querySelectorAll("[data-weight],[data-reps]").forEach(el=>el.addEventListener("change",()=>{
+  const d=getData(),i=+(el.dataset.weight??el.dataset.reps);
+  if(!d[i])d[i]={done:[],weight:"",reps:""};
+  d[i][el.dataset.weight!==undefined?"weight":"reps"]=el.value;
+  saveData(d);
+ }));
+ box.querySelectorAll("[data-rest]").forEach(el=>el.onclick=()=>setTimer(+el.dataset.rest,true));
+ document.getElementById("notes").value=localStorage.getItem("wt_note_"+currentDay)||"";
+ updateProgress();
 }
 
-function saveData(data) {
-  localStorage.setItem(storageKey(), JSON.stringify(data));
+function updateProgress(){
+ const d=getData();let total=0,done=0;
+ workouts[currentDay].forEach((e,i)=>{total+=parseInt(e[1]);done+=(d[i]?.done||[]).length});
+ document.getElementById("progressText").textContent=`Выполнено: ${done} из ${total} подходов`;
+ document.getElementById("progressFill").style.width=(done/total*100)+"%";
 }
 
-function showDay(day) {
-  currentDay = day;
-  document.querySelectorAll(".tabs button").forEach((b, i) => {
-    b.classList.toggle("active", i === day);
-  });
-  render();
+function saveNotes(){
+ localStorage.setItem("wt_note_"+currentDay,document.getElementById("notes").value);
+ alert("Заметка сохранена");
 }
 
-function render() {
-  const container = document.getElementById("workout");
-  const data = getData();
-  container.innerHTML = `<h2>${names[currentDay]}</h2>`;
-
-  workouts[currentDay].forEach((exercise, index) => {
-    const sets = parseInt(exercise[1]);
-    const entry = data[index] || { done: [], weight: "", reps: "" };
-
-    let html = `
-      <div class="exercise">
-        <h3>${index + 1}. ${exercise[0]}</h3>
-        <div class="details">${exercise[1]}</div>
-        <div class="sets">`;
-
-    for (let s = 0; s < sets; s++) {
-      html += `
-        <label class="set">
-          <input type="checkbox"
-            ${entry.done.includes(s) ? "checked" : ""}
-            onchange="toggleSet(${index},${s},this.checked)">
-          Подход ${s + 1}
-        </label>`;
-    }
-
-    html += `</div>
-      <div class="inputs">
-        <input type="number" placeholder="Вес" value="${entry.weight}"
-          onchange="updateField(${index},'weight',this.value)">
-        <input type="number" placeholder="Повторения" value="${entry.reps}"
-          onchange="updateField(${index},'reps',this.value)">
-      </div>
-      </div>`;
-
-    container.innerHTML += html;
-  });
-
-  updateProgress();
+function finishWorkout(){
+ const all=JSON.parse(localStorage.getItem("wt_history")||"[]");
+ const d=getData();let sets=0;
+ Object.values(d).forEach(x=>sets+=(x.done||[]).length);
+ if(sets===0){alert("Сначала отметь выполненные подходы.");return}
+ all.unshift({date:new Date().toLocaleString("ru-RU"),day:days[currentDay],sets});
+ localStorage.setItem("wt_history",JSON.stringify(all));
+ alert("Тренировка записана в историю!");
 }
 
-function toggleSet(exercise, set, checked) {
-  const data = getData();
-  if (!data[exercise]) data[exercise] = {done: [], weight:"", reps:""};
-
-  if (checked && !data[exercise].done.includes(set))
-    data[exercise].done.push(set);
-
-  if (!checked)
-    data[exercise].done = data[exercise].done.filter(x => x !== set);
-
-  saveData(data);
-  updateProgress();
+function resetDay(){
+ if(!confirm("Сбросить отметки и записи этого дня?"))return;
+ localStorage.removeItem(key());render();
 }
 
-function updateField(exercise, field, value) {
-  const data = getData();
-  if (!data[exercise]) data[exercise] = {done: [], weight:"", reps:""};
-  data[exercise][field] = value;
-  saveData(data);
+function page(p,btn){
+ ["training","history","stats"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==p));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ if(p==="history")renderHistory();
+ if(p==="stats")renderStats();
 }
 
-function updateProgress() {
-  const data = getData();
-  let total = 0, done = 0;
-
-  workouts[currentDay].forEach((exercise, index) => {
-    const count = parseInt(exercise[1]);
-    total += count;
-    done += (data[index]?.done || []).length;
-  });
-
-  document.getElementById("progressText").textContent =
-    `Выполнено: ${done} из ${total} подходов`;
-
-  document.getElementById("progressFill").style.width =
-    (done / total * 100) + "%";
+function renderHistory(){
+ const h=JSON.parse(localStorage.getItem("wt_history")||"[]");
+ document.getElementById("historyList").innerHTML=h.length?h.map(x=>`
+ <div class="history-item"><b>${x.day}</b><br><span class="small">${x.date} • ${x.sets} подходов</span></div>`).join(""):"Пока нет завершённых тренировок.";
 }
 
-function resetDay() {
-  if (!confirm("Сбросить отметки и записи этого дня?")) return;
-  localStorage.removeItem(storageKey());
-  render();
+function renderStats(){
+ const h=JSON.parse(localStorage.getItem("wt_history")||"[]");
+ document.getElementById("totalWorkouts").textContent=h.length;
+ document.getElementById("totalSets").textContent=h.reduce((a,b)=>a+b.sets,0);
+ document.getElementById("lastWorkout").textContent=h[0]?h[0].date:"Пока нет данных";
 }
 
-function displayTimer() {
-  const min = Math.floor(timerSeconds / 60);
-  const sec = timerSeconds % 60;
-  document.getElementById("timer").textContent =
-    String(min).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
+function displayTimer(){
+ document.getElementById("timer").textContent=
+ String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0");
 }
 
-function setTimer(seconds) {
-  stopTimer();
-  timerSeconds = seconds;
-  displayTimer();
+function setTimer(s,start=false){
+ stopTimer();timerSeconds=s;displayTimer();if(start)startTimer();
 }
 
-function startTimer() {
-  if (interval) return;
-  interval = setInterval(() => {
-    if (timerSeconds > 0) {
-      timerSeconds--;
-      displayTimer();
-    } else {
-      stopTimer();
-      alert("Время отдыха закончилось!");
-    }
-  }, 1000);
+function startTimer(){
+ if(interval)return;
+ interval=setInterval(()=>{
+  if(timerSeconds>0){timerSeconds--;displayTimer()}
+  else{stopTimer();alert("Время отдыха закончилось!")}
+ },1000);
 }
 
-function stopTimer() {
-  clearInterval(interval);
-  interval = null;
+function stopTimer(){clearInterval(interval);interval=null}
+
+render();displayTimer();
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(console.error));
 }
-
-render();
-displayTimer();
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(console.error);
-  });
-}
-</script>
-
-</body>
+</script></body>
 </html>
