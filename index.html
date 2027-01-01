@@ -18,24 +18,19 @@ h2{font-size:21px;margin:20px 2px 12px}h3{font-size:15px;margin:0 0 8px}.rest{di
 .action{width:100%;padding:12px;margin-top:10px;border:0;border-radius:11px;background:linear-gradient(135deg,#897cff,#5949c4);color:white;font-weight:750}.secondary{width:100%;margin-top:9px}
 .hidden{display:none!important}.timer{font-size:38px;text-align:center;font-weight:800;margin:12px}.timerrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.timerrow button{background:var(--card2);color:white;border:1px solid var(--line);border-radius:9px;padding:10px 2px;font-size:12px}
 .measuregrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.measure{margin:0;padding:12px}.measure label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
-.builder-ex{display:grid;grid-template-columns:1fr 58px 70px 66px;gap:6px;margin-top:9px;align-items:center}.builder-ex input{padding:8px;font-size:12px}.builder-ex button{padding:9px 5px;background:#39243a;color:#ffd5dc;border:1px solid #633747;border-radius:9px}.builder-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.history{padding:12px 0;border-bottom:1px solid var(--line)}.history:last-child{border:0}.stat{font-size:28px;color:var(--mint);font-weight:800}
+.history{padding:12px 0;border-bottom:1px solid var(--line)}.history:last-child{border:0}.stat{font-size:28px;color:var(--mint);font-weight:800}
 @media(min-width:600px){.measuregrid{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <header><h1>WORKOUT TRACKER</h1><p>Твой тренировочный дневник</p></header>
-<nav><button class="active" onclick="page('training',this)"><span>🏋️</span>Тренировки</button><button onclick="page('builder',this)"><span>🧩</span>Конструктор</button><button onclick="page('history',this)"><span>🗓️</span>История</button><button onclick="page('measures',this)"><span>📏</span>Замеры</button><button onclick="page('stats',this)"><span>📊</span>Статистика</button></nav>
+<nav><button class="active" onclick="page('training',this)"><span>🏋️</span>Тренировки</button><button onclick="page('history',this)"><span>🗓️</span>История</button><button onclick="page('measures',this)"><span>📏</span>Замеры</button><button onclick="page('stats',this)"><span>📊</span>Статистика</button></nav>
 <section id="training">
 <div class="tabs"><button class="active" onclick="day(0,this)">ПН</button><button onclick="day(1,this)">СР</button><button onclick="day(2,this)">ПТ</button></div>
 <div class="panel"><div id="progressText">Выполнено: 0 подходов</div><div class="progress"><div class="fill" id="fill"></div></div></div>
-<h2 id="dayTitle">Понедельник</h2><div id="exercises"></div>
+<h2 id="dayTitle">Понедельник</h2><div class="panel"><h3>Перед тренировкой</h3><div class="small">5–8 минут лёгкой общей разминки, затем разминочные подходы по подсказкам к упражнениям. Разминочные подходы не входят в рабочие.</div></div><div id="exercises"></div>
 <div class="panel"><h3>Заметки</h3><textarea id="notes" placeholder="Самочувствие, комментарии..."></textarea><button class="action" onclick="saveNotes()">Сохранить заметку</button></div>
 <button class="action" onclick="finish()">Завершить тренировку</button><button class="secondary" onclick="resetDay()">Сбросить отметки дня</button>
-<div class="panel" style="margin-top:14px"><h3>⏱ Таймер отдыха</h3><div class="timer" id="timer">01:30</div><div class="timerrow"><button onclick="timerSet(60)">60 сек</button><button onclick="timerSet(90)">90 сек</button><button onclick="timerSet(120)">120 сек</button><button onclick="timerSet(180)">180 сек</button></div><button class="action" onclick="timerStart()">Старт</button><button class="secondary" onclick="timerStop(true)">Сброс</button></div>
+<div class="panel" style="margin-top:14px"><h3>Как выбирать отдых</h3><div class="small">Рекомпозиция сама по себе не требует сокращать паузы. Отдыхай столько, чтобы следующий подход получился технически чистым: обычно 2–3 минуты в тяжёлых базовых упражнениях и 60–120 секунд в изоляции. Если дыхание не восстановилось или техника проседает, добавь времени. Не доводи разминочные подходы до утомления.</div></div><div class="panel" style="margin-top:14px"><h3>⏱ Таймер отдыха</h3><div class="timer" id="timer">01:30</div><div class="timerrow"><button onclick="timerSet(60)">60 сек</button><button onclick="timerSet(90)">90 сек</button><button onclick="timerSet(120)">120 сек</button><button onclick="timerSet(180)">180 сек</button></div><button class="action" onclick="timerStart()">Старт</button><button class="secondary" onclick="timerStop(true)">Сброс</button></div>
 </section>
-<section id="builder" class="hidden">
-<h2>Конструктор тренировок</h2><p class="muted">Создавай свои программы с нуля. Готовые ПН / СР / ПТ останутся без изменений.</p>
-<div class="panel"><h3 id="builderHeading">Новая тренировка</h3><label class="small" for="customName">Название тренировки</label><input id="customName" maxlength="50" placeholder="Например, Верх тела"><div id="customExerciseFields"></div><button class="secondary" type="button" onclick="addCustomExercise()">＋ Добавить упражнение</button><button class="action" type="button" onclick="saveCustomWorkout()">Сохранить тренировку</button><button class="secondary hidden" id="cancelCustomEdit" type="button" onclick="cancelCustomEdit()">Отменить редактирование</button></div>
-<h3>Мои тренировки</h3><div id="customWorkoutList"></div></section>
-<section id="customSession" class="hidden"><button class="secondary" type="button" onclick="backToBuilder()">← К моим тренировкам</button><h2 id="customSessionTitle">Тренировка</h2><div class="panel"><div id="customProgress">Выполнено: 0 подходов</div><div class="progress"><div class="fill" id="customFill"></div></div></div><div id="customSessionExercises"></div><button class="action" type="button" onclick="finishCustomWorkout()">Завершить тренировку</button><div class="panel"><h3>⏱ Таймер отдыха</h3><div class="timer" id="customTimer">01:30</div><div class="timerrow"><button onclick="customTimerSet(60)">60 сек</button><button onclick="customTimerSet(90)">90 сек</button><button onclick="customTimerSet(120)">120 сек</button><button onclick="customTimerSet(180)">180 сек</button></div><button class="action" onclick="customTimerStart()">Старт</button><button class="secondary" onclick="customTimerStop()">Сброс</button></div></section>
 <section id="history" class="hidden"><h2>История тренировок</h2><div class="panel" id="historyList"></div></section>
 <section id="measures" class="hidden"><h2>Замеры</h2><p class="muted">Записывай измерения по желанию. Можно заполнить только нужные поля.</p><div class="panel"><label class="small">Дата измерения</label><input id="mdate" type="date"><div class="measuregrid" id="measureFields" style="margin-top:10px"></div><button class="action" onclick="saveMeasure()">Сохранить замеры</button></div><h3>История замеров</h3><div class="panel" id="measureList"></div></section>
 <section id="stats" class="hidden"><h2>Статистика</h2><div class="panel"><div class="small">Тренировок завершено</div><div class="stat" id="statW">0</div></div><div class="panel"><div class="small">Подходов выполнено</div><div class="stat" id="statS">0</div></div><div class="panel"><div class="small">Последняя тренировка</div><div id="statLast">Нет данных</div></div></section>
@@ -47,9 +42,47 @@ const plan=[
 ],names=['Понедельник','Среда','Пятница'];
 let d=0,secs=90,clock=null;
 const get=(k,def)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(def));
+function warmupInfo(dayIndex, exerciseIndex){
+  // Подсказки — ориентир, а не обязательный объём. Разминка должна оставлять силы.
+  const guides = [
+    [
+      '1–2 лёгких разминочных подхода, постепенно повышая вес.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход или без него, если плечи уже разогреты.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.'
+    ],
+    [
+      '2–3 разминочных подхода с постепенным увеличением веса.',
+      '1–2 лёгких разминочных подхода.',
+      '1 лёгкий разминочный подход.',
+      '1–2 разминочных подхода: сначала облегчённый вариант.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.',
+      '1–2 разминочных подхода.',
+      '1 лёгкий разминочный подход.'
+    ],
+    [
+      '2–3 разминочных подхода с постепенным увеличением веса.',
+      '2 разминочных подхода с лёгким весом, отрабатывая технику.',
+      '1–2 разминочных подхода.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход или без него после предыдущих упражнений.',
+      '1 лёгкий разминочный подход.',
+      '1 лёгкий разминочный подход.'
+    ]
+  ];
+  return guides[dayIndex][exerciseIndex] || '1 лёгкий разминочный подход по самочувствию.';
+}
 function day(n,b){d=n;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
 function render(){document.getElementById('dayTitle').textContent=names[d];let data=get('wt_new_'+d,{}),box=document.getElementById('exercises');box.innerHTML='';
-plan[d].forEach((e,i)=>{let x=data[i]||{done:[],weight:'',reps:''},label=e[3]>=120?Math.floor(e[3]/60)+' мин '+(e[3]%60?e[3]%60+' сек':''):e[3]+' сек';let el=document.createElement('div');el.className='exercise';el.innerHTML=`<h3>${i+1}. ${e[0]}</h3><div class="small">${e[1]} × ${e[2]} повторений</div><div class="rest">Отдых: ${label}</div><div class="sets">${Array.from({length:e[1]},(_,s)=>`<label class="set"><input type="checkbox" data-ex="${i}" data-set="${s}" ${x.done.includes(s)?'checked':''}> Подход ${s+1}</label>`).join('')}</div><div class="inputs"><input type="number" min="0" step=".5" placeholder="Вес" value="${x.weight}" data-weight="${i}"><input type="number" min="0" placeholder="Повторения" value="${x.reps}" data-reps="${i}"></div><button class="secondary" data-rest="${e[3]}">Запустить отдых</button>`;box.append(el)});
+plan[d].forEach((e,i)=>{let x=data[i]||{done:[],weight:'',reps:''},label=e[3]>=120?Math.floor(e[3]/60)+' мин '+(e[3]%60?e[3]%60+' сек':''):e[3]+' сек';let el=document.createElement('div');el.className='exercise';el.innerHTML=`<h3>${i+1}. ${e[0]}</h3><div class="small">${e[1]} × ${e[2]} повторений</div><div class="small" style="margin-top:7px">Разминка: ${warmupInfo(d,i)}</div><div class="rest">Отдых между рабочими подходами: ${label}</div><div class="sets">${Array.from({length:e[1]},(_,s)=>`<label class="set"><input type="checkbox" data-ex="${i}" data-set="${s}" ${x.done.includes(s)?'checked':''}> Подход ${s+1}</label>`).join('')}</div><div class="inputs"><input type="number" min="0" step=".5" placeholder="Вес" value="${x.weight}" data-weight="${i}"><input type="number" min="0" placeholder="Повторения" value="${x.reps}" data-reps="${i}"></div><button class="secondary" data-rest="${e[3]}">Запустить отдых</button>`;box.append(el)});
 box.querySelectorAll('[data-ex]').forEach(el=>el.onchange=()=>{let a=get('wt_new_'+d,{}),i=+el.dataset.ex,s=+el.dataset.set;a[i]??={done:[],weight:'',reps:''};a[i].done=el.checked?[...a[i].done,s]:a[i].done.filter(v=>v!==s);localStorage.setItem('wt_new_'+d,JSON.stringify(a));progress()});
 box.querySelectorAll('[data-weight],[data-reps]').forEach(el=>el.onchange=()=>{let a=get('wt_new_'+d,{}),i=+(el.dataset.weight??el.dataset.reps);a[i]??={done:[],weight:'',reps:''};a[i][el.dataset.weight!==undefined?'weight':'reps']=el.value;localStorage.setItem('wt_new_'+d,JSON.stringify(a))});
 box.querySelectorAll('[data-rest]').forEach(el=>el.onclick=()=>timerSet(+el.dataset.rest,true));document.getElementById('notes').value=localStorage.getItem('wt_note_'+d)||'';progress()}
@@ -57,7 +90,7 @@ function progress(){let a=get('wt_new_'+d,{}),total=0,done=0;plan[d].forEach((e,
 function saveNotes(){localStorage.setItem('wt_note_'+d,document.getElementById('notes').value);alert('Заметка сохранена')}
 function finish(){let a=get('wt_new_'+d,{}),sets=Object.values(a).reduce((s,x)=>s+(x.done||[]).length,0);if(!sets){alert('Отметь хотя бы один подход.');return}let h=get('wt_history',[]);h.unshift({date:new Date().toLocaleString('ru-RU'),day:names[d],sets});localStorage.setItem('wt_history',JSON.stringify(h));alert('Тренировка добавлена в историю')}
 function resetDay(){if(!confirm('Сбросить отметки и записи этого дня?'))return;localStorage.removeItem('wt_new_'+d);render()}
-function page(p,b){['training','builder','customSession','history','measures','stats'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(p==='builder')builderRender();if(p==='history')historyRender();if(p==='measures')measureRender();if(p==='stats')statsRender()}
+function page(p,b){['training','history','measures','stats'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==p));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(p==='history')historyRender();if(p==='measures')measureRender();if(p==='stats')statsRender()}
 function historyRender(){let h=get('wt_history',[]);document.getElementById('historyList').innerHTML=h.length?h.map(x=>`<div class="history"><b>${x.day}</b><div class="small">${x.date} · ${x.sets} подходов</div></div>`).join(''):'Пока нет завершённых тренировок.'}
 const fields=[['chest','Грудь'],['waist','Талия'],['hips','Бёдра'],['arm','Рука'],['thigh','Бедро'],['calf','Голень']];
 document.getElementById('measureFields').innerHTML=fields.map(([id,n])=>`<div class="measure"><label for="m-${id}">${n}, см</label><input id="m-${id}" type="number" min="0" step=".1" placeholder="Необязательно"></div>`).join('');
@@ -71,26 +104,5 @@ function showTimer(){document.getElementById('timer').textContent=String(Math.fl
 function timerSet(s,start=false){timerStop(false);secs=s;showTimer();if(start)timerStart()}
 function timerStart(){if(clock)return;clock=setInterval(()=>{if(secs>0){secs--;showTimer()}else{timerStop(false);alert('Время отдыха закончилось')}},1000)}
 function timerStop(reset){clearInterval(clock);clock=null;if(reset){secs=90;showTimer()}}
-
-let editingCustomId=null,customSessionId=null,customClock=null,customSecs=90;
-function customWorkouts(){return get('wt_custom_workouts',[])}
-function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addCustomExercise(v={name:'',sets:3,reps:'8–12',rest:90}){const box=document.getElementById('customExerciseFields'),r=document.createElement('div');r.className='builder-ex';r.innerHTML=`<input aria-label="Упражнение" placeholder="Название упражнения" maxlength="70" value="${escapeHtml(v.name)}"><input aria-label="Подходы" type="number" min="1" max="10" value="${v.sets}"><input aria-label="Повторы" placeholder="Повторы" maxlength="12" value="${escapeHtml(v.reps)}"><input aria-label="Отдых, сек" type="number" min="15" max="600" value="${v.rest}"><button type="button">✕</button>`;r.querySelector('button').onclick=()=>r.remove();box.append(r)}
-function resetCustomForm(){editingCustomId=null;document.getElementById('customName').value='';document.getElementById('customExerciseFields').innerHTML='';document.getElementById('builderHeading').textContent='Новая тренировка';document.getElementById('cancelCustomEdit').classList.add('hidden');addCustomExercise()}
-function saveCustomWorkout(){const name=document.getElementById('customName').value.trim(),rows=[...document.querySelectorAll('#customExerciseFields .builder-ex')];if(!name){alert('Введи название тренировки.');return}const exercises=rows.map(r=>{const a=r.querySelectorAll('input');return{name:a[0].value.trim(),sets:Math.max(1,Math.min(10,Number(a[1].value)||1)),reps:a[2].value.trim()||'по самочувствию',rest:Math.max(15,Math.min(600,Number(a[3].value)||90))}}).filter(x=>x.name);if(!exercises.length){alert('Добавь хотя бы одно упражнение с названием.');return}const all=customWorkouts();if(editingCustomId){const i=all.findIndex(x=>x.id===editingCustomId);if(i>=0)all[i]={...all[i],name,exercises}}else all.push({id:'cw_'+Date.now(),name,exercises});localStorage.setItem('wt_custom_workouts',JSON.stringify(all));resetCustomForm();builderRender();alert('Тренировка сохранена.')}
-function editCustomWorkout(id){const w=customWorkouts().find(x=>x.id===id);if(!w)return;editingCustomId=id;document.getElementById('customName').value=w.name;document.getElementById('customExerciseFields').innerHTML='';w.exercises.forEach(addCustomExercise);document.getElementById('builderHeading').textContent='Редактирование тренировки';document.getElementById('cancelCustomEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
-function cancelCustomEdit(){resetCustomForm()}
-function deleteCustomWorkout(id){if(!confirm('Удалить эту тренировку?'))return;localStorage.setItem('wt_custom_workouts',JSON.stringify(customWorkouts().filter(x=>x.id!==id)));builderRender()}
-function builderRender(){const box=document.getElementById('customWorkoutList'),all=customWorkouts();box.innerHTML=all.length?all.map(w=>`<div class="panel"><h3>${escapeHtml(w.name)}</h3><div class="small">${w.exercises.length} упражнений · ${w.exercises.reduce((n,e)=>n+e.sets,0)} подходов</div><div class="small" style="margin-top:8px">${w.exercises.map(e=>escapeHtml(e.name)).join(' · ')}</div><div class="builder-card-actions"><button class="action" onclick="startCustomWorkout('${w.id}')">Начать</button><button class="secondary" onclick="editCustomWorkout('${w.id}')">Изменить</button></div><button class="secondary" onclick="deleteCustomWorkout('${w.id}')">Удалить</button></div>`).join(''):'<div class="panel muted">Пока пусто. Создай первую тренировку выше.</div>'}
-function startCustomWorkout(id){const w=customWorkouts().find(x=>x.id===id);if(!w)return;customSessionId=id;['training','builder','history','measures','stats'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById('customSession').classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('nav button')[1].classList.add('active');document.getElementById('customSessionTitle').textContent=w.name;renderCustomSession();customTimerShow()}
-function backToBuilder(){document.getElementById('customSession').classList.add('hidden');document.getElementById('builder').classList.remove('hidden');builderRender();document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('nav button')[1].classList.add('active')}
-function renderCustomSession(){const w=customWorkouts().find(x=>x.id===customSessionId);if(!w)return;const data=get('wt_custom_progress_'+customSessionId,{}),box=document.getElementById('customSessionExercises');box.innerHTML='';w.exercises.forEach((e,i)=>{const x=data[i]||{done:[],weight:'',reps:''},el=document.createElement('div');el.className='exercise';el.innerHTML=`<h3>${i+1}. ${escapeHtml(e.name)}</h3><div class="small">${e.sets} × ${escapeHtml(e.reps)} повторений</div><div class="rest">Отдых: ${e.rest} сек</div><div class="sets">${Array.from({length:e.sets},(_,j)=>`<label class="set"><input type="checkbox" data-cx="${i}" data-cset="${j}" ${x.done.includes(j)?'checked':''}> Подход ${j+1}</label>`).join('')}</div><div class="inputs"><input type="number" min="0" step=".5" placeholder="Вес" value="${escapeHtml(x.weight)}" data-cweight="${i}"><input type="number" min="0" placeholder="Повторения" value="${escapeHtml(x.reps)}" data-creps="${i}"></div><button class="secondary" data-crest="${e.rest}">Запустить отдых</button>`;box.append(el)});box.querySelectorAll('[data-cx]').forEach(el=>el.onchange=()=>{let a=get('wt_custom_progress_'+customSessionId,{}),i=+el.dataset.cx,j=+el.dataset.cset;a[i]??={done:[],weight:'',reps:''};a[i].done=el.checked?[...a[i].done,j]:a[i].done.filter(v=>v!==j);localStorage.setItem('wt_custom_progress_'+customSessionId,JSON.stringify(a));customProgress()});box.querySelectorAll('[data-cweight],[data-creps]').forEach(el=>el.onchange=()=>{let a=get('wt_custom_progress_'+customSessionId,{}),i=+(el.dataset.cweight??el.dataset.creps);a[i]??={done:[],weight:'',reps:''};a[i][el.dataset.cweight!==undefined?'weight':'reps']=el.value;localStorage.setItem('wt_custom_progress_'+customSessionId,JSON.stringify(a))});box.querySelectorAll('[data-crest]').forEach(el=>el.onclick=()=>customTimerSet(+el.dataset.crest,true));customProgress()}
-function customProgress(){const w=customWorkouts().find(x=>x.id===customSessionId);if(!w)return;const a=get('wt_custom_progress_'+customSessionId,{}),total=w.exercises.reduce((n,e)=>n+e.sets,0),done=Object.values(a).reduce((n,x)=>n+(x.done||[]).length,0);document.getElementById('customProgress').textContent=`Выполнено: ${done} из ${total} подходов`;document.getElementById('customFill').style.width=(total?done/total*100:0)+'%'}
-function finishCustomWorkout(){const w=customWorkouts().find(x=>x.id===customSessionId);if(!w)return;const a=get('wt_custom_progress_'+customSessionId,{}),sets=Object.values(a).reduce((n,x)=>n+(x.done||[]).length,0);if(!sets){alert('Отметь хотя бы один подход.');return}const h=get('wt_history',[]);h.unshift({date:new Date().toLocaleString('ru-RU'),day:w.name,sets});localStorage.setItem('wt_history',JSON.stringify(h));localStorage.removeItem('wt_custom_progress_'+customSessionId);alert('Тренировка сохранена в историю.');backToBuilder()}
-function customTimerShow(){document.getElementById('customTimer').textContent=String(Math.floor(customSecs/60)).padStart(2,'0')+':'+String(customSecs%60).padStart(2,'0')}
-function customTimerSet(s,start=false){customTimerStop(false);customSecs=s;customTimerShow();if(start)customTimerStart()}
-function customTimerStart(){if(customClock)return;customClock=setInterval(()=>{if(customSecs>0){customSecs--;customTimerShow()}else{customTimerStop(false);alert('Время отдыха закончилось')}},1000)}
-function customTimerStop(reset=true){clearInterval(customClock);customClock=null;if(reset){customSecs=90;customTimerShow()}}
-
-resetCustomForm();render();showTimer();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();showTimer();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
